@@ -8,7 +8,7 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 | Personne | Rôle |
 |---|---|
 | Hajar Al Mouch | Développeuse |
-| Professeur du module M114 | Supervision et revue du travail |
+| Mouhsine lakhdissi | Supervision et revue du travail |
 
 ## Installer le projet
 
