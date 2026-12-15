@@ -3,12 +3,12 @@
 Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 
-## Binôme
+## Organisation du travail
 
-| Nom | Compte GitHub | Rôle au TP1 |
-|---|---|---|
-| Prénom NOM | @compte1 | pilote |
-| Prénom NOM | @compte2 | copilote |
+| Personne | Rôle |
+|---|---|
+| Hajar Al Mouch | Développeuse |
+| Professeur du module M114 | Supervision et revue du travail |
 
 ## Installer le projet
 
