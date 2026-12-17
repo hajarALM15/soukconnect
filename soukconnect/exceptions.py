@@ -1,12 +1,16 @@
 """Exceptions métier de SoukConnect.
 
-Une exception métier porte un nom qui parle au métier (StockInsuffisant)
+Une exception métier porte un nom qui parle au métier (StockInsuffisantError)
 plutôt qu'une erreur technique générique (ValueError).
 """
 
 
 class ErreurSoukConnectError(Exception):
     """Racine de toutes les erreurs métier du projet."""
+
+
+class PaiementRefuseError(ErreurSoukConnectError):
+    """Paiement refusé par le moyen de paiement."""
 
 
 class StockInsuffisantError(ErreurSoukConnectError):
