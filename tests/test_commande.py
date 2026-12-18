@@ -5,22 +5,27 @@ import pytest
 
 from soukconnect.client import Client
 from soukconnect.commande import Commande, StatutCommande
-from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.exceptions import (
+    PanierVideError,
+    StockInsuffisantError,
+    TransitionInterditeError,
+)
+from soukconnect.paiement import PaiementLivraison
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 YOUSSEF = Client("Youssef Alaoui", "youssef@example.ma", "Casablanca")
 
 
-def huile(stock: int = 10) -> Produit:
-    return Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
+def huile(stock: int = 10) -> ProduitEnStock:
+    return ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
 
 
-def tapis(stock: int = 2) -> Produit:
-    return Produit("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
+def tapis(stock: int = 2) -> ProduitEnStock:
+    return ProduitEnStock("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
 
 
-def commande_de(*achats: tuple[Produit, int]) -> Commande:
+def commande_de(*achats: tuple[ProduitEnStock, int]) -> Commande:
     panier = Panier(YOUSSEF)
     for produit, quantite in achats:
         panier.ajouter(produit, quantite)
@@ -46,7 +51,7 @@ def test_commander_reserve_le_stock_et_vide_le_panier():
 
 
 def test_un_panier_vide_ne_donne_pas_de_commande():
-    with pytest.raises(PanierVide):
+    with pytest.raises(PanierVideError):
         Commande.depuis_panier(Panier(YOUSSEF))
 
 
@@ -56,7 +61,7 @@ def test_reservation_tout_ou_rien():
     panier.ajouter(produit_ok, 2)
     panier.ajouter(produit_rare, 1)
     produit_rare.reserver(1)  # un autre client prend le dernier tapis entre-temps
-    with pytest.raises(StockInsuffisant):
+    with pytest.raises(StockInsuffisantError):
         Commande.depuis_panier(panier)
     assert produit_ok.stock == 10  # la réservation de l'huile a été défaite
 
@@ -81,7 +86,7 @@ def test_livraison_gratuite_au_dela_de_500():
 
 def test_cycle_de_vie_normal():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
     commande.livrer()
     assert commande.statut is StatutCommande.LIVREE
@@ -90,15 +95,15 @@ def test_cycle_de_vie_normal():
 
 def test_on_ne_peut_pas_expedier_une_commande_non_payee():
     commande = commande_de((huile(), 1))
-    with pytest.raises(TransitionInterdite):
+    with pytest.raises(TransitionInterditeError):
         commande.expedier()
 
 
 def test_on_ne_peut_pas_annuler_une_commande_expediee():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
-    with pytest.raises(TransitionInterdite):
+    with pytest.raises(TransitionInterditeError):
         commande.annuler()
 
 
