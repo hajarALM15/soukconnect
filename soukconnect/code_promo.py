@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from soukconnect.exceptions import CodePromoInvalideError
 from soukconnect.outils import arrondir
+from soukconnect.remise import PolitiqueRemise
 
 
 @dataclass(frozen=True)
@@ -40,3 +41,13 @@ class CodePromo:
 
         montant_remise = sous_total * Decimal(self.pourcentage) / Decimal("100")
         return arrondir(montant_remise)
+
+
+@dataclass(frozen=True)
+class RemiseCodePromo(PolitiqueRemise):
+    code: CodePromo
+    aujourd_hui: date
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        montant_remise = self.code.remise(montant, self.aujourd_hui)
+        return arrondir(montant - montant_remise)

@@ -5,7 +5,9 @@ from decimal import Decimal
 
 import pytest
 
-from soukconnect.code_promo import CodePromo, CodePromoInvalideError
+from soukconnect.code_promo import CodePromo, CodePromoInvalideError, RemiseCodePromo
+from soukconnect.commande import Commande
+from soukconnect.panier import Panier
 
 AUJOURD_HUI = date(2026, 3, 15)
 
@@ -68,3 +70,15 @@ def test_un_achat_inferieur_au_minimum_est_refuse():
 
     with pytest.raises(CodePromoInvalideError, match="minimum"):
         code.remise(Decimal("50"), AUJOURD_HUI)
+
+
+def test_code_promo_sintegre_avec_une_commande(youssef, huile):
+    panier = Panier(youssef)
+    panier.ajouter(huile, 2)
+
+    code = CodePromo("RAMADAN10", 10)
+    politique = RemiseCodePromo(code, AUJOURD_HUI)
+
+    commande = Commande.depuis_panier(panier, politique)
+
+    assert commande.sous_total() == Decimal("269.82")
