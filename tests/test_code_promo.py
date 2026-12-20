@@ -23,3 +23,16 @@ def test_la_remise_est_arrondie_au_centime():
 # 3. La saisie du client est normalisée
 def test_le_code_est_normalise_en_majuscules():
     assert CodePromo("  ramadan15 ", 15).code == "RAMADAN15"
+
+
+# 4. Les cas d'erreur à la création
+@pytest.mark.parametrize("pourcentage", [0, 51, -5])
+def test_un_pourcentage_hors_limites_est_refuse(pourcentage):
+    with pytest.raises(ValueError):
+        CodePromo("PROMO", pourcentage)
+
+
+@pytest.mark.parametrize("code", ["AB", "PROMO-10!", "UN CODE", ""])
+def test_un_code_mal_forme_est_refuse(code):
+    with pytest.raises(ValueError):
+        CodePromo(code, 10)
