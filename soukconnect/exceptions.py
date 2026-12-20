@@ -35,3 +35,7 @@ class PanierVideError(ErreurSoukConnectError):
 
 class TransitionInterditeError(ErreurSoukConnectError):
     """Le statut actuel de la commande n'autorise pas cette action."""
+
+
+class CodePromoInvalideError(ErreurSoukConnectError):
+    """Code promotionnel invalide ou expiré."""

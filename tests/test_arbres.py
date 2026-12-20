@@ -2,8 +2,8 @@ import random
 from decimal import Decimal
 
 import pytest
-from soukconnect.arbre_prix import ArbrePrix, filtrer_lineaire
 
+from soukconnect.arbre_prix import ArbrePrix, filtrer_lineaire
 from soukconnect.categories import Categorie
 from soukconnect.produit import ProduitEnStock, ProduitNumerique
 
