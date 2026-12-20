@@ -5,9 +5,10 @@ on:
   push:
     branches:
       - main
-      - feature/tp6-tests-qualite
   pull_request:
     types: [opened, synchronize, reopened]
+    branches:
+      - main
 
 jobs:
   sonarqube:
