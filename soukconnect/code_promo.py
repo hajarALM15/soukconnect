@@ -15,3 +15,6 @@ class CodePromo:
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
         montant_remise = sous_total * Decimal(self.pourcentage) / Decimal("100")
         return arrondir(montant_remise)
+
+    def __post_init__(self):
+        object.__setattr__(self, "code", self.code.strip().upper())
