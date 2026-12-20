@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
+from soukconnect.exceptions import CodePromoInvalideError
 from soukconnect.outils import arrondir
 
 
@@ -12,6 +13,8 @@ from soukconnect.outils import arrondir
 class CodePromo:
     code: str
     pourcentage: int
+    expire_le: date | None = None
+    montant_minimum: Decimal = Decimal("0")
 
     def __post_init__(self):
         code_normalise = self.code.strip().upper()
@@ -27,5 +30,13 @@ class CodePromo:
             raise ValueError("Le code doit contenir uniquement des lettres et chiffres.")
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
+        if self.expire_le is not None and aujourd_hui > self.expire_le:
+            raise CodePromoInvalideError("Ce code promotionnel est expiré.")
+
+        if sous_total < self.montant_minimum:
+            raise CodePromoInvalideError(
+                f"Le montant minimum requis est de {self.montant_minimum} DH."
+            )
+
         montant_remise = sous_total * Decimal(self.pourcentage) / Decimal("100")
         return arrondir(montant_remise)
