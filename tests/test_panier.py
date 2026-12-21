@@ -38,8 +38,10 @@ def test_on_ne_peut_pas_depasser_le_stock(youssef, mogador):
 
 
 def test_une_quantite_nulle_est_refusee(youssef, huile):
+    panier = Panier(youssef)
+
     with pytest.raises(QuantiteInvalideError):
-        Panier(youssef).ajouter(huile, 0)
+        panier.ajouter(huile, 0)
 
 
 def test_le_panier_ne_reserve_pas_le_stock(youssef, huile):
@@ -58,8 +60,10 @@ def test_retirer_une_partie_puis_tout(youssef, huile):
 
 
 def test_retirer_un_produit_absent_leve_une_erreur(youssef, huile):
+    panier = Panier(youssef)
+
     with pytest.raises(KeyError):
-        Panier(youssef).retirer(huile)
+        panier.retirer(huile)
 
 
 def test_changer_la_quantite(youssef, tajine):
