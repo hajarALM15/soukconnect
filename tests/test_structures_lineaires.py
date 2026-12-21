@@ -102,8 +102,10 @@ def test_file_commandes_refuse_commande_non_payee():
     class FausseCommande:
         statut = None
 
+    commande = FausseCommande()
+
     with pytest.raises(ValueError):
-        file.ajouter(FausseCommande())
+        file.ajouter(commande)
 
 
 def test_file_commandes_vide():

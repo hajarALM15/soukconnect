@@ -10,7 +10,7 @@ from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import QuantiteInvalideError, StockInsuffisantError
 from soukconnect.outils import arrondir
 
-MOTIF_SKU = re.compile(r"^[A-Z]{3}-[0-9]{2,4}$")  # ex. ARG-250, TAP-01
+MOTIF_SKU = re.compile(r"^[A-Z]{3}-\d{2,4}$", re.ASCII)  # ex. ARG-250, TAP-01
 DELAI_EXPEDITION_JOURS = 3  # préparation + transport, en jours
 
 
