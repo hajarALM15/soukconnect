@@ -39,3 +39,7 @@ class TransitionInterditeError(ErreurSoukConnectError):
 
 class CodePromoInvalideError(ErreurSoukConnectError):
     """Code promotionnel invalide ou expiré."""
+
+
+class ListeFavorisPleineError(ErreurSoukConnectError):
+    """La liste de favoris ne peut pas contenir plus de 50 produits."""
